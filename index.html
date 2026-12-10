@@ -172,7 +172,7 @@
         <div>
           <div class="eyebrow">TRY IT YOURSELF</div>
           <h2 id="experience-title">选一种，体验开瓶</h2>
-          <p>选择瓶型，让背面大孔或对应卡槽套住目标，再旋拧或撬动开瓶器完成开瓶。</p>
+          <p>饮料瓶模式横放开瓶器，让背面大孔套住瓶盖；其他模式用对应卡槽套住目标，再旋拧或撬开。</p>
         </div>
         <div class="experience-status" id="experience-status" aria-live="polite">拖动开瓶器 · 背面对准瓶盖</div>
       </div>
@@ -293,7 +293,7 @@
       can: new THREE.Vector3(0, -1.08, 0)
     };
     const toolOrientations = {
-      screw: [0, Math.PI, 0],
+      screw: [0, Math.PI, Math.PI / 2],
       beer: [0, 0, 0],
       can: [Math.PI / 2, 0, 0]
     };
@@ -475,7 +475,7 @@
       document.querySelector("#scene-hint").textContent = "把开瓶器对应的大孔或卡槽对准发光目标；拖动空白处可旋转视角";
       document.querySelector("#experience-status").textContent = `拖动开瓶器 · ${activeType === "screw" ? "背面" : activeType === "beer" ? "正面" : "底部"}对准目标`;
       document.querySelector("#demo-instruction").textContent = activeType === "screw"
-        ? "将开瓶器背面的大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。"
+        ? "横放开瓶器，让背面大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。"
         : activeType === "beer"
           ? "将开瓶器前面卡槽卡进皇冠盖边缘，松开后向上拖动开瓶器手柄撬开。"
           : "将开瓶器底部卡槽套入拉环目标，松开后向上拖动开瓶器掀开。";
@@ -555,7 +555,7 @@
       activeBottle.marker.material.color.set(0xe4ff9a);
       if (activeType === "screw") {
         setExperienceStatus("背面大孔已套住瓶盖；左右拖动开瓶器旋拧。", "瓶盖已嵌入背面大孔 · 左右拖动开瓶器");
-        document.querySelector("#demo-instruction").textContent = "开瓶器背面的大孔已套住瓶盖。左右拖动开瓶器旋转，带动瓶盖拧开。";
+        document.querySelector("#demo-instruction").textContent = "开瓶器横放，背面大孔套住瓶盖；左右拖动开瓶器旋转，带动瓶盖拧开。";
       } else if (activeType === "beer") {
         setExperienceStatus("正面卡槽已咬住皇冠瓶盖；向上拖动开瓶器撬开。", "前面卡住瓶盖边缘 · 向上拖动开瓶器手柄");
         document.querySelector("#demo-instruction").textContent = "前面卡槽已卡进啤酒瓶盖边缘。向上拖动开瓶器手柄，像杠杆一样撬开瓶盖。";
@@ -658,6 +658,7 @@
       } else if (dragState.kind === "twist-opener") {
         const turn = deltaX * 0.055;
         toolProduct.rotation.y += turn;
+        toolProduct.position.copy(activeBottle.target).sub(getSlotOffset());
         activeBottle.capGroup.rotation.y += turn;
         screwTwist += turn;
         activeBottle.capGroup.position.y = activeBottle.capBase.y + Math.min(0.26, Math.abs(screwTwist) * 0.035);
@@ -805,7 +806,7 @@
     const scenarios = {
       screw: {
         label: "SCREW CAP / DRINK BOTTLE",
-        instruction: "将开瓶器背面的大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。",
+        instruction: "横放开瓶器，让背面大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。",
         title: "常见饮料瓶盖",
       },
       beer: {
