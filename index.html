@@ -211,10 +211,10 @@
       scene.add(product);
 
       const radius = geometry.boundingSphere?.radius || 1.8;
-      baseDistance = Math.max(4.5, radius * 2.7);
+      baseDistance = Math.max(4.5, radius * 4.2);
       controls.target.set(0, 0, 0);
       controls.minDistance = Math.max(2.2, radius * 1.15);
-      controls.maxDistance = radius * 6;
+      controls.maxDistance = radius * 8;
       setView("front");
       loader.hidden = true;
     }, undefined, error => {
