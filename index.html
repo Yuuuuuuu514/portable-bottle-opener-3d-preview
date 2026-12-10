@@ -231,7 +231,7 @@
     toolRenderer.setClearColor(0x000000, 0);
     const toolScene = new THREE.Scene();
     const toolCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    toolCamera.position.set(0, 2.8, 8.2);
+    toolCamera.position.set(0, 4.1, 8.2);
     const toolControls = new OrbitControls(toolCamera, toolCanvas);
     toolControls.target.set(0, 0, 0);
     toolControls.enableDamping = true;
@@ -293,12 +293,13 @@
       can: new THREE.Vector3(0, -1.08, 0)
     };
     const toolOrientations = {
-      screw: [0, Math.PI, Math.PI / 2],
+      screw: [Math.PI / 2, Math.PI, Math.PI / 2],
       beer: [0, 0, 0],
       can: [Math.PI / 2, 0, 0]
     };
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const worldUp = new THREE.Vector3(0, 1, 0);
     const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     const pointerWorld = new THREE.Vector3();
     const bottleModes = {};
@@ -320,6 +321,7 @@
         new THREE.MeshBasicMaterial({ color: 0xd3f36b, transparent: true, opacity: 0.82 })
       );
       marker.position.copy(position);
+      marker.rotation.x = Math.PI / 2;
       marker.scale.y = 0.82;
       return marker;
     }
@@ -657,7 +659,7 @@
         if (Math.abs(screwTwist) >= Math.PI * 2) finishOpening();
       } else if (dragState.kind === "twist-opener") {
         const turn = deltaX * 0.055;
-        toolProduct.rotation.y += turn;
+        toolProduct.rotateOnWorldAxis(worldUp, turn);
         toolProduct.position.copy(activeBottle.target).sub(getSlotOffset());
         activeBottle.capGroup.rotation.y += turn;
         screwTwist += turn;
