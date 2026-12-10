@@ -68,35 +68,21 @@
     .scenario-copy { display: grid; gap: 4px; }
     .scenario-copy strong { font-size: 13px; font-weight: 600; }
     .scenario-copy small { color: var(--muted); font-size: 11px; }
-    .demo-card { position: relative; overflow: hidden; min-height: 410px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(ellipse at 50% 43%, #30342f 0%, #202420 42%, #171a18 100%); }
-    .demo-topline { position: absolute; z-index: 5; inset: 16px 18px auto; display: flex; justify-content: space-between; gap: 14px; color: #aeb1a8; font-size: 10px; letter-spacing: .11em; }
-    .demo-stage { position: relative; min-height: 355px; overflow: hidden; padding: 24px 12px 0; }
-    .bottle-target { position: absolute; left: 42%; top: 50%; display: grid; place-items: center; width: 56%; height: 286px; transform: translateY(-50%); }
-    .bottle-art { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 22px rgba(0,0,0,.24)); pointer-events: none; }
-    .bottle-art[hidden] { display: none !important; }
-    .drop-target { position: absolute; z-index: 2; top: 23%; left: 50%; display: grid; place-items: center; width: 88px; height: 78px; border: 2px dashed rgba(211,243,107,.82); border-radius: 50%; color: var(--accent); background: rgba(211,243,107,.08); box-shadow: 0 0 24px rgba(211,243,107,.12); transform: translate(-50%,-50%); pointer-events: none; transition: .2s ease; }
-    .drop-target span { padding: 4px 7px; border-radius: 999px; background: rgba(17,19,18,.84); font-size: 10px; white-space: nowrap; }
-    .demo-card.is-dragging .drop-target { border-style: solid; background: rgba(211,243,107,.2); box-shadow: 0 0 34px rgba(211,243,107,.35); transform: translate(-50%,-50%) scale(1.08); }
-    .drag-tool { position: absolute; z-index: 3; left: 2%; top: 43%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 158px; padding: 5px; border: 1px solid rgba(211,243,107,.35); border-radius: 15px; background: rgba(19,22,19,.78); color: #e4e6df; cursor: grab; touch-action: none; user-select: none; transition: background .18s ease, border-color .18s ease, opacity .18s ease; }
-    .drag-tool:hover { border-color: var(--accent); background: rgba(31,36,29,.94); }
-    .drag-tool:active, .drag-tool.dragging { z-index: 4; cursor: grabbing; }
-    .drag-tool:disabled { opacity: .48; cursor: wait; }
-    .drag-tool canvas { display: block; width: 138px; height: 125px; pointer-events: none; }
-    .drag-tool span { font-size: 10px; white-space: nowrap; }
-    .bottle-art .cap, .bottle-art .can-tab { transform-box: fill-box; transform-origin: center; transition: transform .72s cubic-bezier(.2,.8,.2,1); }
-    .bottle-art .cap { transform-origin: 50% 80%; }
-    .bottle-art .can-tab { transform-origin: 50% 50%; }
-    .demo-card[data-type="screw"].is-opening .cap,
-    .demo-card[data-type="beer"].is-opening .cap { transform: translate(34px,-52px) rotate(42deg); }
-    .demo-card[data-type="can"].is-opening .can-tab { transform: translateY(-3px) rotate(-35deg); }
-    .demo-card.is-opening .bottle-art { animation: demo-nudge .72s ease-in-out; }
+    .demo-card { position: relative; overflow: hidden; min-height: 430px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(ellipse at 50% 43%, #30342f 0%, #202420 42%, #171a18 100%); }
+    .demo-topline { position: absolute; z-index: 2; inset: 16px 18px auto; display: flex; justify-content: space-between; gap: 14px; color: #aeb1a8; font-size: 10px; letter-spacing: .11em; pointer-events: none; }
+    .demo-stage { position: relative; height: 370px; min-height: 320px; overflow: hidden; }
+    #tool-scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    #tool-scene:active { cursor: grabbing; }
+    .scene-hint { position: absolute; bottom: 14px; left: 50%; max-width: calc(100% - 24px); padding: 8px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(16,18,16,.72); color: #c1c4bc; font-size: 10px; text-align: center; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+    .demo-loading { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(17,19,18,.72); color: #d7d9d2; font-size: 13px; pointer-events: none; }
+    .demo-loading[hidden] { display: none; }
     .demo-bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 4px 20px 18px; }
     .demo-instruction { max-width: 440px; margin: 0; color: #c3c5be; font-size: 12px; line-height: 1.7; }
     .demo-reset { flex: 0 0 auto; }
     .open-success { position: absolute; z-index: 2; top: 50px; left: 50%; padding: 8px 12px; border: 1px solid rgba(211,243,107,.36); border-radius: 999px; background: rgba(17,19,18,.82); color: var(--accent); font-size: 12px; opacity: 0; transform: translate(-50%,-6px); transition: .25s ease; pointer-events: none; }
     .demo-card.is-open .open-success { opacity: 1; transform: translate(-50%,0); }
     .experience-note { margin: 18px 0 0; color: #777a73; font-size: 11px; line-height: 1.7; }
-    @keyframes demo-nudge { 0%,100% { transform: translateY(0); } 35% { transform: translateY(5px); } }
+    .demo-card.is-engaged .scene-hint { border-color: rgba(211,243,107,.45); color: var(--accent); }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -126,11 +112,8 @@
       .scenario-copy strong { font-size: 11px; }
       .scenario-copy small { font-size: 10px; }
       .demo-card { min-height: 350px; }
-      .demo-stage { min-height: 300px; }
-      .bottle-target { left: 35%; width: 63%; height: 238px; }
-      .drop-target { width: 70px; height: 62px; }
-      .drag-tool { width: 112px; height: 132px; }
-      .drag-tool canvas { width: 104px; height: 102px; }
+      .demo-stage { height: 320px; min-height: 300px; }
+      .scene-hint { font-size: 9px; }
       .demo-bottom { align-items: flex-start; flex-direction: column; }
     }
   </style>
@@ -189,7 +172,7 @@
         <div>
           <div class="eyebrow">TRY IT YOURSELF</div>
           <h2 id="experience-title">选一种，体验开瓶</h2>
-          <p>选择瓶型，再将开瓶器对应的一面拖到发光目标上，松开即可体验开瓶。</p>
+          <p>选择瓶型，让背面大孔或对应卡槽套住目标，再旋拧或撬动开瓶器完成开瓶。</p>
         </div>
         <div class="experience-status" id="experience-status" aria-live="polite">拖动开瓶器 · 背面对准瓶盖</div>
       </div>
@@ -212,62 +195,12 @@
           <div class="demo-topline"><span id="demo-kind">SCREW CAP / DRINK BOTTLE</span><span>互动开瓶演示</span></div>
           <span class="open-success" id="open-success" aria-live="polite">已开启 · 体验完成</span>
           <div class="demo-stage" id="demo-stage">
-            <div class="bottle-target" id="drop-target">
-            <svg class="bottle-art" id="art-screw" viewBox="0 0 360 300" role="img" aria-label="旋拧式饮料瓶示意图">
-              <defs>
-                <linearGradient id="plastic" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b2d8d1" stop-opacity=".85"/><stop offset=".45" stop-color="#477f78" stop-opacity=".55"/><stop offset="1" stop-color="#c1dfd4" stop-opacity=".78"/></linearGradient>
-                <linearGradient id="screw-cap" x1="0" x2="1"><stop stop-color="#c5ed76"/><stop offset=".5" stop-color="#8fbb42"/><stop offset="1" stop-color="#d5f580"/></linearGradient>
-              </defs>
-              <ellipse cx="180" cy="281" rx="72" ry="9" fill="#080a08" opacity=".5"/>
-              <path d="M137 76h86l6 36 20 24v126q0 13-13 13H124q-13 0-13-13V136l20-24z" fill="url(#plastic)" stroke="#d7e8d9" stroke-opacity=".48" stroke-width="2"/>
-              <path d="M145 123h70v143h-70z" fill="#d2ece3" opacity=".12"/>
-              <path d="M139 82h82v31h-82z" fill="#bddbd0" fill-opacity=".72"/>
-              <g class="cap">
-                <rect x="143" y="46" width="74" height="38" rx="8" fill="url(#screw-cap)" stroke="#e1ff9f" stroke-opacity=".8" stroke-width="2"/>
-                <path d="M149 54v22m9-24v26m9-26v26m9-26v26m9-26v26m9-26v26m9-26v24" stroke="#688a35" stroke-opacity=".62" stroke-width="2"/>
-                <path d="M151 49h58" stroke="#f0ffd0" stroke-opacity=".65" stroke-width="2"/>
-              </g>
-              <path d="M125 151h110" stroke="#e9fff5" stroke-opacity=".25" stroke-width="2"/>
-            </svg>
-            <svg class="bottle-art" id="art-beer" viewBox="0 0 360 300" role="img" aria-label="啤酒玻璃瓶示意图" hidden>
-              <defs>
-                <linearGradient id="beer-glass" x1="0" x2="1"><stop stop-color="#9c4e1f"/><stop offset=".42" stop-color="#d08a35"/><stop offset="1" stop-color="#633015"/></linearGradient>
-                <linearGradient id="beer-cap" x1="0" x2="1"><stop stop-color="#dfd5b9"/><stop offset=".5" stop-color="#9e9a87"/><stop offset="1" stop-color="#e7dfc9"/></linearGradient>
-              </defs>
-              <ellipse cx="180" cy="282" rx="58" ry="8" fill="#080a08" opacity=".5"/>
-              <path d="M145 81h70l5 34 21 24v126q0 12-12 12h-98q-12 0-12-12V139l21-24z" fill="url(#beer-glass)" stroke="#e6ac65" stroke-opacity=".5" stroke-width="2"/>
-              <path d="M151 112h58v151h-58z" fill="#ffc77b" opacity=".1"/>
-              <path d="M150 91h60v27h-60z" fill="#bc7330"/>
-              <g class="cap">
-                <path d="M151 58h58l-3 25h-52z" fill="url(#beer-cap)" stroke="#eee6d0" stroke-width="2"/>
-                <path d="M154 60v21m8-22v23m8-23v24m8-24v24m8-24v24m8-24v23m8-22v21" stroke="#77766b" stroke-width="2"/>
-                <ellipse cx="180" cy="59" rx="29" ry="7" fill="#d7d0bc" stroke="#f0eadb" stroke-width="2"/>
-              </g>
-              <path d="M141 145h78" stroke="#ffd394" stroke-opacity=".25" stroke-width="2"/>
-            </svg>
-            <svg class="bottle-art" id="art-can" viewBox="0 0 360 300" role="img" aria-label="易拉罐示意图" hidden>
-              <defs>
-                <linearGradient id="aluminum" x1="0" x2="1"><stop stop-color="#697078"/><stop offset=".28" stop-color="#d0d5d7"/><stop offset=".65" stop-color="#8b9298"/><stop offset="1" stop-color="#555b60"/></linearGradient>
-              </defs>
-              <ellipse cx="180" cy="278" rx="61" ry="8" fill="#080a08" opacity=".5"/>
-              <path d="M128 79h104l11 25-6 153q-1 13-14 13h-86q-13 0-14-13l-6-153z" fill="url(#aluminum)" stroke="#e0e5e6" stroke-opacity=".55" stroke-width="2"/>
-              <ellipse cx="180" cy="83" rx="52" ry="13" fill="#abb1b3" stroke="#e1e4e3" stroke-width="2"/>
-              <path class="can-lid" d="M145 81q35-10 70 0l-4 9q-31-8-62 0z" fill="#737a7d"/>
-              <path d="M155 78q25-7 50 0l-3 4q-22-5-44 0z" fill="#303638"/>
-              <path d="M176 76q14-7 25 3l-6 8q-8-6-16-2z" fill="#d9ddda" stroke="#50575a" stroke-width="2"/>
-              <path class="can-tab" d="M180 76q12-15 27-4q7 6 1 12q-7 7-22 5l-7-4q13-2 17-8q-6-5-16 0z" fill="#cfd4d2" stroke="#63696a" stroke-width="2"/>
-              <path d="M139 119h82" stroke="#f2f4f3" stroke-opacity=".24" stroke-width="2"/>
-              <path d="M151 135h58" stroke="#3b4144" stroke-opacity=".25" stroke-width="2"/>
-            </svg>
-              <div class="drop-target" id="drop-indicator" aria-hidden="true"><span id="target-label">瓶盖目标</span></div>
-            </div>
-            <button class="drag-tool" id="drag-tool" type="button" aria-label="拖动开瓶器，背面对准瓶盖" disabled>
-              <canvas id="tool-scene" aria-hidden="true"></canvas>
-              <span id="drag-tool-label">背面对准瓶盖</span>
-            </button>
+            <canvas id="tool-scene" aria-label="3D 瓶盖开瓶体验场景"></canvas>
+            <div class="demo-loading" id="demo-loading">正在加载产品与瓶盖 3D 模型…</div>
+            <div class="scene-hint" id="scene-hint">拖动开瓶器卡槽到瓶盖目标；拖动空白处可旋转视角</div>
           </div>
           <div class="demo-bottom">
-            <p class="demo-instruction" id="demo-instruction">开瓶器背面对准瓶盖，拖到发光区域后松开。</p>
+            <p class="demo-instruction" id="demo-instruction">背面卡入旋拧瓶盖后，直接拖动瓶盖旋转；啤酒瓶先卡槽再向上撬，易拉罐需先让底部卡槽套住拉环。</p>
             <button class="control demo-reset" id="demo-reset" type="button">重新摆放</button>
           </div>
         </div>
@@ -295,9 +228,18 @@
     toolRenderer.outputColorSpace = THREE.SRGBColorSpace;
     toolRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     toolRenderer.toneMappingExposure = 1.2;
+    toolRenderer.setClearColor(0x000000, 0);
     const toolScene = new THREE.Scene();
-    const toolCamera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    toolCamera.position.set(0, 0, 6.4);
+    const toolCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    toolCamera.position.set(0, 2.8, 8.2);
+    const toolControls = new OrbitControls(toolCamera, toolCanvas);
+    toolControls.target.set(0, 0, 0);
+    toolControls.enableDamping = true;
+    toolControls.dampingFactor = 0.075;
+    toolControls.enablePan = false;
+    toolControls.minDistance = 6;
+    toolControls.maxDistance = 11;
+    toolControls.update();
     toolScene.add(new THREE.HemisphereLight(0xe4edff, 0x39362d, 2.4));
     const toolKeyLight = new THREE.DirectionalLight(0xfff3d9, 3.2);
     toolKeyLight.position.set(4, 6, 5);
@@ -305,6 +247,14 @@
     const toolFillLight = new THREE.DirectionalLight(0xb9c9ff, 2.1);
     toolFillLight.position.set(-5, 2, -4);
     toolScene.add(toolFillLight);
+    const stageFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(12, 6),
+      new THREE.MeshStandardMaterial({ color: 0x171b18, roughness: 0.58, metalness: 0.12 })
+    );
+    stageFloor.rotation.x = -Math.PI / 2;
+    stageFloor.position.y = -1.34;
+    toolScene.add(stageFloor);
+    const experiencePanel = document.querySelector("#demo-panel");
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -328,25 +278,223 @@
     const material = new THREE.MeshStandardMaterial({
       color: 0xb9b8b2,
       metalness: 0.82,
-      roughness: 0.27
+      roughness: 0.27,
+      side: THREE.DoubleSide
     });
     let product;
     let toolProduct;
     let baseDistance = 5;
     let autoRotate = false;
     let viewDirection = new THREE.Vector3(0.25, 0.08, 1);
+    const openerHome = new THREE.Vector3(-2.15, 0, 0.15);
+    const slotOffsetByType = {
+      screw: new THREE.Vector3(0, -0.92, 0),
+      beer: new THREE.Vector3(0, -0.92, 0),
+      can: new THREE.Vector3(0, -1.08, 0)
+    };
     const toolOrientations = {
       screw: [0, Math.PI, 0],
       beer: [0, 0, 0],
       can: [Math.PI / 2, 0, 0]
     };
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const pointerWorld = new THREE.Vector3();
+    const bottleModes = {};
+    let activeType = "screw";
+    let activeBottle;
+    let interactionPhase = "ready";
+    let dragState;
+    let screwTwist = 0;
 
-    function orientTool(type) {
+    function makeLathe(points, materialForBottle) {
+      const geometry = new THREE.LatheGeometry(points.map(([radius, y]) => new THREE.Vector2(radius, y)), 40);
+      geometry.computeVertexNormals();
+      return new THREE.Mesh(geometry, materialForBottle);
+    }
+
+    function makeTargetMarker(position) {
+      const marker = new THREE.Mesh(
+        new THREE.TorusGeometry(0.36, 0.025, 8, 40),
+        new THREE.MeshBasicMaterial({ color: 0xd3f36b, transparent: true, opacity: 0.82 })
+      );
+      marker.position.copy(position);
+      marker.scale.y = 0.82;
+      return marker;
+    }
+
+    function addCapRidges(group, radius, count, materialForRidges) {
+      for (let index = 0; index < count; index += 1) {
+        const angle = index * Math.PI * 2 / count;
+        const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.16, 0.035), materialForRidges);
+        ridge.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+        ridge.rotation.y = -angle;
+        group.add(ridge);
+      }
+    }
+
+    function buildScrewBottle() {
+      const root = new THREE.Group();
+      root.position.x = 1.35;
+      const bottleMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x6dafa2, roughness: 0.22, metalness: 0.04, transparent: true, opacity: 0.74
+      });
+      root.add(makeLathe([
+        [0, -1.25], [0.42, -1.25], [0.49, -1.16], [0.49, -0.34],
+        [0.44, 0.18], [0.25, 0.38], [0.23, 0.84], [0.27, 0.9], [0, 0.9]
+      ], bottleMaterial));
+      const capGroup = new THREE.Group();
+      capGroup.position.y = 0.91;
+      const capMaterial = new THREE.MeshStandardMaterial({ color: 0xa5cc52, roughness: 0.32, metalness: 0.08 });
+      const capTopMaterial = new THREE.MeshStandardMaterial({ color: 0xc5eb71, roughness: 0.28 });
+      capGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.25, 32), capMaterial));
+      const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.035, 32), capTopMaterial);
+      capTop.position.y = 0.13;
+      capGroup.add(capTop);
+      addCapRidges(capGroup, 0.311, 24, capTopMaterial);
+      root.add(capGroup);
+      const target = new THREE.Vector3(1.35, 1.05, 0.22);
+      return { root, capGroup, capBase: capGroup.position.clone(), target, marker: makeTargetMarker(target), tabGroup: null };
+    }
+
+    function buildBeerBottle() {
+      const root = new THREE.Group();
+      root.position.x = 1.35;
+      const glassMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x9b4a1c, roughness: 0.2, metalness: 0.08, transparent: true, opacity: 0.9
+      });
+      root.add(makeLathe([
+        [0, -1.25], [0.4, -1.25], [0.48, -1.16], [0.48, -0.24],
+        [0.36, 0.16], [0.2, 0.34], [0.19, 0.85], [0.25, 0.9], [0.25, 1.02], [0, 1.02]
+      ], glassMaterial));
+      const neckRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.245, 0.028, 8, 32),
+        new THREE.MeshStandardMaterial({ color: 0xb97131, metalness: 0.3, roughness: 0.3 })
+      );
+      neckRing.position.y = 0.9;
+      neckRing.rotation.x = Math.PI / 2;
+      root.add(neckRing);
+      const capGroup = new THREE.Group();
+      capGroup.position.y = 1.05;
+      const crownMaterial = new THREE.MeshStandardMaterial({ color: 0xd9d3be, metalness: 0.72, roughness: 0.25 });
+      const crownTop = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.12, 16), crownMaterial);
+      capGroup.add(crownTop);
+      const crownDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.018, 24), crownMaterial);
+      crownDisk.position.y = 0.067;
+      capGroup.add(crownDisk);
+      addCapRidges(capGroup, 0.275, 16, crownMaterial);
+      const notch = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.045, 0.07),
+        new THREE.MeshStandardMaterial({ color: 0x524b3d, metalness: 0.2, roughness: 0.5 })
+      );
+      notch.position.set(0, -0.045, 0.275);
+      capGroup.add(notch);
+      root.add(capGroup);
+      const target = new THREE.Vector3(1.35, 1.1, 0.28);
+      return { root, capGroup, capBase: capGroup.position.clone(), target, marker: makeTargetMarker(target), tabGroup: null };
+    }
+
+    function buildCan() {
+      const root = new THREE.Group();
+      root.position.x = 1.35;
+      const canMaterial = new THREE.MeshStandardMaterial({ color: 0x9da6ac, metalness: 0.84, roughness: 0.24 });
+      root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 2.15, 48), canMaterial));
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.475, 0.475, 0.045, 48), canMaterial);
+      top.position.y = 1.08;
+      root.add(top);
+      const opening = new THREE.Mesh(
+        new THREE.CircleGeometry(0.13, 32),
+        new THREE.MeshStandardMaterial({ color: 0x252a2b, metalness: 0.15, roughness: 0.62 })
+      );
+      opening.rotation.x = -Math.PI / 2;
+      opening.position.set(0, 1.105, 0.16);
+      root.add(opening);
+      const tabGroup = new THREE.Group();
+      tabGroup.position.set(0, 1.12, 0);
+      const tabMaterial = new THREE.MeshStandardMaterial({ color: 0xd2d8d9, metalness: 0.9, roughness: 0.2 });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.026, 8, 24), tabMaterial);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.z = -0.055;
+      tabGroup.add(ring);
+      const tabStem = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.018, 0.25), tabMaterial);
+      tabStem.position.z = 0.045;
+      tabGroup.add(tabStem);
+      const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.025, 16), tabMaterial);
+      rivet.rotation.x = Math.PI / 2;
+      rivet.position.z = 0.12;
+      tabGroup.add(rivet);
+      root.add(tabGroup);
+      const target = new THREE.Vector3(1.35, 1.14, 0.18);
+      return { root, capGroup: tabGroup, capBase: tabGroup.position.clone(), target, marker: makeTargetMarker(target), tabGroup };
+    }
+
+    bottleModes.screw = buildScrewBottle();
+    bottleModes.beer = buildBeerBottle();
+    bottleModes.can = buildCan();
+    Object.values(bottleModes).forEach(model => {
+      toolScene.add(model.root);
+      toolScene.add(model.marker);
+      model.root.visible = false;
+      model.marker.visible = false;
+    });
+
+    function getSlotOffset() {
+      const offset = slotOffsetByType[activeType].clone();
+      offset.applyQuaternion(toolProduct.quaternion);
+      return offset.multiplyScalar(toolProduct.scale.x);
+    }
+
+    function setToolOrientation(type) {
       if (!toolProduct) return;
       const rotation = toolOrientations[type] || toolOrientations.screw;
       toolProduct.rotation.set(rotation[0], rotation[1], rotation[2]);
     }
-    window.setOpenerOrientation = orientTool;
+
+    function resetInteraction() {
+      if (dragState && toolCanvas.hasPointerCapture(dragState.pointerId)) {
+        toolCanvas.releasePointerCapture(dragState.pointerId);
+      }
+      interactionPhase = "ready";
+      screwTwist = 0;
+      dragState = null;
+      toolControls.enabled = true;
+      toolCanvas.classList.remove("dragging");
+      experiencePanel.classList.remove("is-engaged", "is-opening", "is-open");
+      if (toolProduct) {
+        setToolOrientation(activeType);
+        toolProduct.position.copy(openerHome);
+        toolProduct.position.z = activeBottle.target.z - getSlotOffset().z;
+      }
+      if (activeBottle) {
+        activeBottle.capGroup.position.copy(activeBottle.capBase);
+        activeBottle.capGroup.rotation.set(0, 0, 0);
+        if (activeBottle.tabGroup) activeBottle.tabGroup.rotation.set(0, 0, 0);
+        activeBottle.marker.material.color.set(0xd3f36b);
+      }
+      document.querySelector("#scene-hint").textContent = "把开瓶器对应的大孔或卡槽对准发光目标；拖动空白处可旋转视角";
+      document.querySelector("#experience-status").textContent = `拖动开瓶器 · ${activeType === "screw" ? "背面" : activeType === "beer" ? "正面" : "底部"}对准目标`;
+      document.querySelector("#demo-instruction").textContent = activeType === "screw"
+        ? "将开瓶器背面的大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。"
+        : activeType === "beer"
+          ? "将开瓶器前面卡槽卡进皇冠盖边缘，松开后向上拖动开瓶器手柄撬开。"
+          : "将开瓶器底部卡槽套入拉环目标，松开后向上拖动开瓶器掀开。";
+    }
+
+    function setOpenerMode(type) {
+      if (!bottleModes[type]) return;
+      activeType = type;
+      activeBottle = bottleModes[type];
+      Object.entries(bottleModes).forEach(([key, model]) => {
+        model.root.visible = key === type;
+        model.marker.visible = key === type;
+      });
+      resetInteraction();
+    }
+
+    window.setOpenerMode = setOpenerMode;
+    window.resetOpenerSimulation = resetInteraction;
+    setOpenerMode(document.querySelector("#demo-panel").dataset.type || "screw");
 
     function resize() {
       const { width, height } = viewer.getBoundingClientRect();
@@ -365,6 +513,208 @@
       toolCamera.updateProjectionMatrix();
     }
     new ResizeObserver(resizeTool).observe(toolCanvas);
+
+    function setExperienceStatus(message, hint) {
+      document.querySelector("#experience-status").textContent = message;
+      if (hint) document.querySelector("#scene-hint").textContent = hint;
+    }
+
+    function setRayFromEvent(event) {
+      const rect = toolCanvas.getBoundingClientRect();
+      pointer.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(pointer, toolCamera);
+    }
+
+    function getDragPlanePoint(event) {
+      setRayFromEvent(event);
+      return raycaster.ray.intersectPlane(dragPlane, pointerWorld.clone());
+    }
+
+    function getCapHit(event) {
+      setRayFromEvent(event);
+      return activeBottle ? raycaster.intersectObject(activeBottle.capGroup, true).length > 0 : false;
+    }
+
+    function getToolHit(event) {
+      if (!toolProduct) return false;
+      setRayFromEvent(event);
+      return raycaster.intersectObject(toolProduct, false).length > 0;
+    }
+
+    function getSlotWorldPosition() {
+      return toolProduct.position.clone().add(getSlotOffset());
+    }
+
+    function snapOpenerIntoSlot() {
+      toolProduct.position.copy(activeBottle.target).sub(getSlotOffset());
+      interactionPhase = "engaged";
+      experiencePanel.classList.add("is-engaged");
+      activeBottle.marker.material.color.set(0xe4ff9a);
+      if (activeType === "screw") {
+        setExperienceStatus("背面大孔已套住瓶盖；左右拖动开瓶器旋拧。", "瓶盖已嵌入背面大孔 · 左右拖动开瓶器");
+        document.querySelector("#demo-instruction").textContent = "开瓶器背面的大孔已套住瓶盖。左右拖动开瓶器旋转，带动瓶盖拧开。";
+      } else if (activeType === "beer") {
+        setExperienceStatus("正面卡槽已咬住皇冠瓶盖；向上拖动开瓶器撬开。", "前面卡住瓶盖边缘 · 向上拖动开瓶器手柄");
+        document.querySelector("#demo-instruction").textContent = "前面卡槽已卡进啤酒瓶盖边缘。向上拖动开瓶器手柄，像杠杆一样撬开瓶盖。";
+      } else {
+        setExperienceStatus("底部卡槽已套住易拉罐拉环；向上拖动开瓶器。", "底部卡住拉环 · 向上拖动开瓶器掀开");
+        document.querySelector("#demo-instruction").textContent = "开瓶器底部卡槽已套入拉环。向上拖动开瓶器，让拉环掀起罐盖。";
+      }
+    }
+
+    function finishOpening() {
+      if (interactionPhase === "open") return;
+      interactionPhase = "open";
+      experiencePanel.classList.remove("is-opening");
+      experiencePanel.classList.add("is-open");
+      if (activeType === "screw") {
+        activeBottle.capGroup.position.y = activeBottle.capBase.y + 0.36;
+      } else if (activeType === "beer") {
+        activeBottle.capGroup.rotation.z = 1.08;
+        activeBottle.capGroup.position.x += 0.12;
+        activeBottle.capGroup.position.y += 0.16;
+      } else {
+        activeBottle.tabGroup.rotation.x = -1.02;
+      }
+      setExperienceStatus(`已开启 · ${activeType === "screw" ? "饮料瓶盖" : activeType === "beer" ? "啤酒瓶" : "易拉罐"}`, "已打开 · 直接拖动瓶盖或拉环可继续转动");
+      document.querySelector("#demo-instruction").textContent = "已开启。可以继续拖动 3D 瓶盖或拉环观察活动结构，点击“重新摆放”再体验一次。";
+    }
+
+    function handlePointerDown(event) {
+      if (!toolProduct || !activeBottle || event.button !== 0) return;
+      const capHit = getCapHit(event);
+      const toolHit = getToolHit(event);
+      let kind = "";
+
+      if (interactionPhase === "engaged" && activeType === "screw" && toolHit) {
+        kind = "twist-opener";
+      } else if (interactionPhase === "engaged" && activeType === "screw" && capHit) {
+        kind = "twist-cap";
+      } else if (interactionPhase === "open" && capHit) {
+        kind = "loose-cap";
+      } else if (toolHit && interactionPhase === "ready") {
+        kind = "place-opener";
+      } else if (toolHit && interactionPhase === "engaged" && (activeType === "beer" || activeType === "can")) {
+        kind = "lever-opener";
+      } else if (capHit && interactionPhase === "ready") {
+        setExperienceStatus("先把开瓶器对应的卡槽拖到发光位置，再操作瓶盖。");
+      }
+      if (!kind) return;
+
+      event.preventDefault();
+      toolControls.enabled = false;
+      if (event.isTrusted) toolCanvas.setPointerCapture(event.pointerId);
+      if (kind === "place-opener" || kind === "lever-opener") {
+        dragPlane.constant = -toolProduct.position.z;
+      } else if (kind === "loose-cap") {
+        const capWorld = activeBottle.capGroup.getWorldPosition(new THREE.Vector3());
+        dragPlane.constant = -capWorld.z;
+      } else {
+        dragPlane.constant = -activeBottle.target.z;
+      }
+      const point = getDragPlanePoint(event);
+      dragState = {
+        kind,
+        pointerId: event.pointerId,
+        lastX: event.clientX,
+        lastY: event.clientY,
+        startY: event.clientY,
+        progress: 0,
+        pointerOffset: point ? toolProduct.position.clone().sub(point) : new THREE.Vector3(),
+        capPosition: activeBottle.capGroup.position.clone(),
+        capRotation: activeBottle.capGroup.rotation.clone(),
+        toolRotation: toolProduct.rotation.clone(),
+        capPointerOffset: point
+          ? activeBottle.root.worldToLocal(point.clone()).sub(activeBottle.capGroup.position)
+          : new THREE.Vector3()
+      };
+      toolCanvas.classList.add("dragging");
+    }
+
+    function handlePointerMove(event) {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      if (interactionPhase === "open" && dragState.kind !== "loose-cap") return;
+      const deltaX = event.clientX - dragState.lastX;
+      const deltaY = dragState.startY - event.clientY;
+
+      if (dragState.kind === "place-opener") {
+        const point = getDragPlanePoint(event);
+        if (point) {
+          toolProduct.position.copy(point.add(dragState.pointerOffset));
+          const aligned = getSlotWorldPosition().distanceTo(activeBottle.target) < 0.58;
+          activeBottle.marker.material.color.set(aligned ? 0xf0ffb7 : 0xd3f36b);
+          setExperienceStatus(aligned ? "卡槽已对准发光目标，松开即可嵌入。" : "拖动开瓶器，让对应卡槽对准瓶盖或拉环。");
+        }
+      } else if (dragState.kind === "twist-cap") {
+        const turn = deltaX * 0.055;
+        activeBottle.capGroup.rotation.y += turn;
+        screwTwist += turn;
+        activeBottle.capGroup.position.y = activeBottle.capBase.y + Math.min(0.26, Math.abs(screwTwist) * 0.035);
+        setExperienceStatus("正在旋转瓶盖…继续拖动完成旋开。");
+        if (Math.abs(screwTwist) >= Math.PI * 2) finishOpening();
+      } else if (dragState.kind === "twist-opener") {
+        const turn = deltaX * 0.055;
+        toolProduct.rotation.y += turn;
+        activeBottle.capGroup.rotation.y += turn;
+        screwTwist += turn;
+        activeBottle.capGroup.position.y = activeBottle.capBase.y + Math.min(0.26, Math.abs(screwTwist) * 0.035);
+        setExperienceStatus("正在通过背面大孔旋拧瓶盖…继续转动完成开启。");
+        if (Math.abs(screwTwist) >= Math.PI * 2) finishOpening();
+      } else if (dragState.kind === "lever-opener") {
+        const pull = Math.max(0, deltaY);
+        dragState.progress = Math.max(dragState.progress, pull);
+        const angle = Math.min(1.12, dragState.progress / 78);
+        if (activeType === "beer") {
+          toolProduct.rotation.z = dragState.toolRotation.z + angle * 0.58;
+          activeBottle.capGroup.rotation.z = angle * 0.9;
+          activeBottle.capGroup.position.y = activeBottle.capBase.y + Math.sin(angle * 0.9) * 0.17;
+        } else {
+          toolProduct.rotation.x = dragState.toolRotation.x + angle * 0.55;
+          activeBottle.tabGroup.rotation.x = -angle * 0.72;
+        }
+        toolProduct.position.copy(activeBottle.target).sub(getSlotOffset());
+        setExperienceStatus(activeType === "beer" ? "正在撬动皇冠瓶盖…" : "正在抬起易拉罐拉环…");
+        if (angle > 0.78) finishOpening();
+      } else if (dragState.kind === "loose-cap") {
+        const point = getDragPlanePoint(event);
+        if (point) {
+          const localPoint = activeBottle.root.worldToLocal(point).sub(dragState.capPointerOffset);
+          activeBottle.capGroup.position.copy(localPoint);
+          activeBottle.capGroup.rotation.y += deltaX * 0.035;
+          activeBottle.capGroup.rotation.x += (event.clientY - dragState.lastY) * 0.025;
+        }
+      }
+      dragState.lastX = event.clientX;
+      dragState.lastY = event.clientY;
+    }
+
+    function handlePointerUp(event, cancelled) {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const completed = dragState;
+      dragState = null;
+      if (toolCanvas.hasPointerCapture(event.pointerId)) toolCanvas.releasePointerCapture(event.pointerId);
+      toolControls.enabled = true;
+      toolCanvas.classList.remove("dragging");
+      if (cancelled) return;
+
+      if (completed.kind === "place-opener") {
+        if (getSlotWorldPosition().distanceTo(activeBottle.target) < 0.58) snapOpenerIntoSlot();
+        else {
+          activeBottle.marker.material.color.set(0xd3f36b);
+          setExperienceStatus("还没有卡进瓶盖卡槽，请让开瓶器对应部位对准发光目标。");
+        }
+      } else if (completed.kind === "lever-opener" && completed.progress < 58) {
+        setExperienceStatus("卡槽仍在位，再向上拖动开瓶器完成撬动。");
+      }
+    }
+
+    toolCanvas.addEventListener("pointerdown", handlePointerDown, true);
+    toolCanvas.addEventListener("pointermove", handlePointerMove);
+    toolCanvas.addEventListener("pointerup", event => handlePointerUp(event, false));
+    toolCanvas.addEventListener("pointercancel", event => handlePointerUp(event, true));
 
     function setView(name) {
       const directions = {
@@ -402,11 +752,13 @@
       product = new THREE.Mesh(geometry, material);
       scene.add(product);
       toolProduct = new THREE.Mesh(geometry, material);
+      toolProduct.scale.setScalar(0.52);
+      toolProduct.position.copy(openerHome);
+      setToolOrientation(activeType);
       toolScene.add(toolProduct);
-      document.querySelector("#drag-tool").disabled = false;
-      document.querySelector("#drag-tool").setAttribute("aria-label", "拖动开瓶器背面对准瓶盖");
-      orientTool(document.querySelector("#demo-panel").dataset.type);
+      resetInteraction();
       resizeTool();
+      document.querySelector("#demo-loading").hidden = true;
 
       const radius = geometry.boundingSphere?.radius || 1.8;
       baseDistance = Math.max(4.5, radius * 4.2);
@@ -418,6 +770,7 @@
     }, undefined, error => {
       console.error("Could not load the product STL:", error);
       loader.textContent = "模型加载失败，请检查网络后刷新页面。";
+      document.querySelector("#demo-loading").textContent = "产品模型加载失败，请检查网络后刷新页面。";
     });
 
     document.querySelectorAll(".view-button").forEach(button => {
@@ -440,6 +793,7 @@
     function animate() {
       requestAnimationFrame(animate);
       controls.update();
+      toolControls.update();
       renderer.render(scene, camera);
       toolRenderer.render(toolScene, toolCamera);
     }
@@ -447,150 +801,47 @@
     resizeTool();
     animate();
   </script>
-  <script>
+  <script type="module">
     const scenarios = {
       screw: {
         label: "SCREW CAP / DRINK BOTTLE",
-        instruction: "开瓶器背面对准饮料瓶盖，拖到发光目标区域后松开。",
+        instruction: "将开瓶器背面的大孔套住瓶盖发光目标，松开后左右拖动开瓶器旋拧。",
         title: "常见饮料瓶盖",
-        face: "背面对准瓶盖",
-        target: "瓶盖目标",
-        art: "art-screw"
       },
       beer: {
         label: "CROWN CAP / GLASS BOTTLE",
-        instruction: "开瓶器正面对准啤酒瓶皇冠盖，拖到发光目标区域后松开。",
+        instruction: "将开瓶器前面卡槽卡进皇冠盖边缘，松开后向上拖动开瓶器手柄撬开。",
         title: "啤酒玻璃瓶",
-        face: "正面对准瓶盖",
-        target: "瓶盖目标",
-        art: "art-beer"
       },
       can: {
         label: "PULL TAB / CAN",
-        instruction: "开瓶器底部对准易拉罐拉环，拖到发光目标区域后松开。",
+        instruction: "将开瓶器底部卡槽套入拉环目标，松开后向上拖动开瓶器掀开。",
         title: "易拉罐",
-        face: "底部对准拉环",
-        target: "拉环目标",
-        art: "art-can"
       }
     };
     const panel = document.querySelector("#demo-panel");
-    const status = document.querySelector("#experience-status");
     const instruction = document.querySelector("#demo-instruction");
     const kind = document.querySelector("#demo-kind");
-    const dragStage = document.querySelector("#demo-stage");
-    const dragTool = document.querySelector("#drag-tool");
-    const dropTarget = document.querySelector("#drop-indicator");
-    const dragToolLabel = document.querySelector("#drag-tool-label");
     const resetButton = document.querySelector("#demo-reset");
-    let activeType = "screw";
-    let openingTimer;
-    let dragState;
-
-    function moveToolHome() {
-      dragTool.style.left = "2%";
-      dragTool.style.top = "43%";
-    }
 
     function resetExperience() {
-      window.clearTimeout(openingTimer);
-      panel.classList.remove("is-opening", "is-open", "is-dragging");
-      dragTool.classList.remove("dragging");
-      moveToolHome();
-      status.textContent = `拖动开瓶器 · ${scenarios[activeType].title}`;
+      window.resetOpenerSimulation();
     }
 
     function selectScenario(type) {
       if (!scenarios[type]) return;
-      resetExperience();
-      activeType = type;
       panel.dataset.type = type;
-      document.querySelector("#demo-panel").setAttribute("aria-labelledby", `tab-${type}`);
-      status.textContent = `拖动开瓶器 · ${scenarios[type].title}`;
+      panel.setAttribute("aria-labelledby", `tab-${type}`);
       Object.entries(scenarios).forEach(([key, scenario]) => {
         const tab = document.querySelector(`#tab-${key}`);
         const selected = key === type;
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = selected ? 0 : -1;
-        const art = document.querySelector(`#${scenario.art}`);
-        if (selected) art.removeAttribute("hidden");
-        else art.setAttribute("hidden", "");
       });
       kind.textContent = scenarios[type].label;
       instruction.textContent = scenarios[type].instruction;
-      dragToolLabel.textContent = scenarios[type].face;
-      dragTool.setAttribute("aria-label", `拖动开瓶器，${scenarios[type].face}`);
-      dropTarget.querySelector("span").textContent = scenarios[type].target;
-      if (window.setOpenerOrientation) window.setOpenerOrientation(type);
+      window.setOpenerMode(type);
     }
-
-    function startOpening() {
-      if (dragTool.disabled || panel.classList.contains("is-opening")) return;
-      panel.classList.add("is-opening");
-      status.textContent = "正在模拟开盖…";
-      openingTimer = window.setTimeout(() => {
-        panel.classList.remove("is-opening");
-        panel.classList.add("is-open");
-        status.textContent = `已开启 · ${scenarios[activeType].title}`;
-      }, 720);
-    }
-
-    function isOverTarget() {
-      const toolRect = dragTool.getBoundingClientRect();
-      const targetRect = dropTarget.getBoundingClientRect();
-      const centerX = toolRect.left + toolRect.width / 2;
-      const centerY = toolRect.top + toolRect.height / 2;
-      return centerX >= targetRect.left && centerX <= targetRect.right
-        && centerY >= targetRect.top && centerY <= targetRect.bottom;
-    }
-
-    dragTool.addEventListener("pointerdown", event => {
-      if (dragTool.disabled || event.button !== 0 || panel.classList.contains("is-opening")) return;
-      event.preventDefault();
-      dragState = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        left: dragTool.offsetLeft,
-        top: dragTool.offsetTop
-      };
-      if (event.isTrusted) dragTool.setPointerCapture(event.pointerId);
-      dragTool.classList.add("dragging");
-      panel.classList.add("is-dragging");
-    });
-
-    dragTool.addEventListener("pointermove", event => {
-      if (!dragState || event.pointerId !== dragState.pointerId) return;
-      const maxLeft = Math.max(0, dragStage.clientWidth - dragTool.offsetWidth);
-      const maxTop = Math.max(0, dragStage.clientHeight - dragTool.offsetHeight);
-      const left = dragState.left + event.clientX - dragState.x;
-      const top = dragState.top + event.clientY - dragState.y;
-      dragTool.style.left = `${Math.max(0, Math.min(maxLeft, left))}px`;
-      dragTool.style.top = `${Math.max(0, Math.min(maxTop, top))}px`;
-    });
-
-    function finishDrag(event, allowOpen) {
-      if (!dragState || event.pointerId !== dragState.pointerId) return;
-      if (dragTool.hasPointerCapture(event.pointerId)) dragTool.releasePointerCapture(event.pointerId);
-      dragState = null;
-      dragTool.classList.remove("dragging");
-      panel.classList.remove("is-dragging");
-      if (!allowOpen) return;
-      if (isOverTarget()) startOpening();
-      else status.textContent = "还没对准发光目标，把开瓶器移到瓶盖或拉环上再松开。";
-    }
-    dragTool.addEventListener("pointerup", event => finishDrag(event, true));
-    dragTool.addEventListener("pointercancel", event => finishDrag(event, false));
-
-    dragTool.addEventListener("keydown", event => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      const stageRect = dragStage.getBoundingClientRect();
-      const targetRect = dropTarget.getBoundingClientRect();
-      dragTool.style.left = `${targetRect.left + targetRect.width / 2 - stageRect.left - dragTool.offsetWidth / 2}px`;
-      dragTool.style.top = `${targetRect.top + targetRect.height / 2 - stageRect.top - dragTool.offsetHeight / 2}px`;
-      startOpening();
-    });
 
     resetButton.addEventListener("click", resetExperience);
 
@@ -606,7 +857,7 @@
         selectScenario(tabs[next].dataset.type);
       });
     });
-
+    selectScenario(panel.dataset.type || "screw");
   </script>
 </body>
 </html>
